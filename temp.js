@@ -1,3 +1,5 @@
+const plate_input = require('./lib/plate_input');
+
 module.exports = function (RED) {
     function TEMPNode(config) {
         RED.nodes.createNode(this, config);
@@ -21,7 +23,7 @@ module.exports = function (RED) {
             }
         }
 
-        node.on('input', function (msg, send, done) {
+        plate_input(node, function (msg, send, done) {
             if (!node.plate.plate_status && channelValid) {
                 const obj = {cmd: "getTEMP", args: {bit: node.input, scale: node.scale}};
                 node.plate.send(obj, (reply) => {
@@ -49,9 +51,6 @@ module.exports = function (RED) {
                 node.log("python process error");
 
                 node.plate.update_status();
-            } else if (node.plate.plate_status == 4) {
-                node.status({fill: "yellow", shape: "ring", text: "plate not ready"});
-                node.log("plate not ready");
             } else if (!channelValid) {
                 node.status({fill: "red", shape: "ring", text: "invalid channel"});
                 node.log("invalid channel");
