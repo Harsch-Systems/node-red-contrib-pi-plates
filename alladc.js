@@ -1,3 +1,5 @@
+const plate_input = require('./lib/plate_input');
+
 module.exports = function (RED) {
     function AllADCNode(config) {
         RED.nodes.createNode(this, config);
@@ -13,7 +15,7 @@ module.exports = function (RED) {
         }
 
         var node = this;
-        node.on('input', function (msg, send, done) {
+        plate_input(node, function (msg, send, done) {
             /* DAQC/DAQC2 have 8+1(5VDC) ADC inputs, TINKER has 4, ADC has 16 */
 
             if (!node.plate.plate_status) {
@@ -44,9 +46,6 @@ module.exports = function (RED) {
                 node.log("python process error");
 
                 node.plate.update_status();
-            } else if (node.plate.plate_status == 4) {
-                node.status({fill: "yellow", shape: "ring", text: "plate not ready"});
-                node.log("plate not ready");
             }
         });
 

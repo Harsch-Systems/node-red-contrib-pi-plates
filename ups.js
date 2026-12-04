@@ -1,10 +1,12 @@
+const plate_input = require('./lib/plate_input');
+
 module.exports = function (RED) {
     function UPSNode(config) {
         RED.nodes.createNode(this, config);
         this.plate = RED.nodes.getNode(config.config_plate).plate;
 
         var node = this;
-        node.on('input', function (msg, send, done) {
+        plate_input(node, function (msg, send, done) {
             let type = RED.nodes.getNode(config.config_plate).model;
             let plateValid = (type == "POWERplate24");
 
@@ -46,9 +48,6 @@ module.exports = function (RED) {
                 node.log("python process error");
 
                 node.plate.update_status();
-            } else if (node.plate.plate_status == 4) {
-                node.status({fill: "yellow", shape: "ring", text: "plate not ready"});
-                node.log("plate not ready");
             }
         });
 

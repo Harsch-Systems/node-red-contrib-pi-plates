@@ -1,3 +1,5 @@
+const plate_input = require('./lib/plate_input');
+
 module.exports = function (RED) {
     function ADCNode(config) {
         RED.nodes.createNode(this, config);
@@ -21,7 +23,7 @@ module.exports = function (RED) {
             node.plate.send(conf, () => {});
         }
 
-        node.on('input', function (msg, send, done) {
+        plate_input(node, function (msg, send, done) {
             let type = RED.nodes.getNode(config.config_plate).model;
 
             /* Valid DAQC/DAQC2 channels are 0 through 8.  Valid TINKER channels are 1 through 4 */
@@ -58,9 +60,6 @@ module.exports = function (RED) {
                 node.log("python process error");
 
                 node.plate.update_status();
-            } else if (node.plate.plate_status == 4) {
-                node.status({fill: "yellow", shape: "ring", text: "plate not ready"});
-                node.log("plate not ready");
             } else if (!channelValid) {
                 node.status({fill: "red", shape: "ring", text: "invalid channel"});
                 node.log("invalid channel");
