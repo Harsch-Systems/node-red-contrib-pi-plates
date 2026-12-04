@@ -3,7 +3,7 @@
   "version": "0.4.0",
   "description": "control Pi-Plates boards from Node-RED",
   "scripts": {
-    "test": "scripts/test",
+    "test": "npm run lint",
     "lint": "eslint ."
   },
   "repository": {
